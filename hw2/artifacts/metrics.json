@@ -1,0 +1,98 @@
+{
+  "track": "nlp",
+  "model": "cointegrated/rubert-tiny2",
+  "revision": "e8ed3b0c8bbf4fb6984c3de043bf7d2f4e5969ae",
+  "dataset": "Babelscape/wikineural",
+  "classes": [
+    "LOC",
+    "MISC",
+    "ORG",
+    "PER"
+  ],
+  "n_train": 92320,
+  "n_val": 11540,
+  "n_test": 11580,
+  "params_total": 29098929,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.5843722774656773,
+      "f1_macro": 0.5089478842707436,
+      "precision": 0.6450885454666048,
+      "recall": 0.5341021416803954
+    },
+    "random_head": {
+      "f1_micro": 0.029393424222334538,
+      "f1_macro": 0.028270139891322568,
+      "precision": 0.016691889635223688,
+      "recall": 0.12295442064799561
+    }
+  },
+  "final": {
+    "f1_micro": 0.8630560188096345,
+    "f1_macro": 0.8345315730392888,
+    "precision": 0.8541587748254775,
+    "recall": 0.8721405680185655,
+    "token_f1": 0.8754784591579119,
+    "per_type": {
+      "LOC": {
+        "precision": 0.9211714318786897,
+        "recall": 0.9257794322940903,
+        "f1-score": 0.9234696837829997,
+        "support": 8596
+      },
+      "MISC": {
+        "precision": 0.7560646900269542,
+        "recall": 0.7575962187711006,
+        "f1-score": 0.7568296795952782,
+        "support": 2962
+      },
+      "ORG": {
+        "precision": 0.7528646639826572,
+        "recall": 0.7967879383808587,
+        "f1-score": 0.7742038216560508,
+        "support": 3051
+      },
+      "PER": {
+        "precision": 0.8649464726873456,
+        "recall": 0.9031241043278877,
+        "f1-score": 0.8836231071228268,
+        "support": 3489
+      }
+    }
+  },
+  "ablation": {
+    "mode": "freeze",
+    "full_finetune": {
+      "val_scores": {
+        "f1_micro": 0.8602507274358905,
+        "f1_macro": 0.8256480351014643,
+        "precision": 0.8520713246781232,
+        "recall": 0.8685886875343218,
+        "token_f1": 0.8705059920106525
+      },
+      "train_time_sec": 1066.7773136250325,
+      "trainable_params": 29098929
+    },
+    "frozen_encoder": {
+      "val_scores": {
+        "f1_micro": 0.6328846102985903,
+        "f1_macro": 0.5380041420933086,
+        "precision": 0.6104280393857456,
+        "recall": 0.657056562328391,
+        "token_f1": 0.6653285627018064
+      },
+      "train_time_sec": 433.1754477919894,
+      "trainable_params": 2817
+    }
+  },
+  "errors": {
+    "correct": 15817,
+    "boundary": 658,
+    "type": 1355,
+    "missed": 380,
+    "spurious": 601
+  },
+  "device": "mps",
+  "train_time_sec": 1066.7773136250325,
+  "fast_mode": false
+}
